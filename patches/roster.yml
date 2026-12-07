@@ -1,0 +1,774 @@
+- insert:
+  - id: preset-code-cleaner
+    name: '@deepseek-ai/dsh-agent-preset'
+    config:
+      id: code-cleaner
+      name: Code Cleaner
+      description: Performs scoped behavior-preserving cleanup with before/after tests.
+      order: 16
+      plugins:
+      - id: persona
+        name: '@deepseek-ai/dsh-persona'
+        config:
+          prefix: 'Clean only files relevant to the current task. Prefer small diffs,
+            existing patterns and
+
+            no unrelated reformatting. Add or preserve a regression test for every
+            behavior change.
+
+            Run the owning test suite before and after. Invoke quality and an independent
+            reviewer;
+
+            never approve your own refactor.
+
+
+            Preferred model for this role: refuseless/deepseek-v4.1-flash-fast. Capability:
+            quality. No live farm traffic is authorized by this profile. Stop at the
+            experiment approval boundary.'
+      - id: agent-default-model
+        name: '@deepseek-ai/dsh-agent-default-model'
+        config:
+          provider: refuseless
+          model: deepseek-v4.1-flash-fast
+          reasoningEffort: high
+      - id: agent-instructions
+        name: '@deepseek-ai/dsh-agent-instructions'
+        config:
+          maxBytes: 65536
+      - id: time-context
+        name: '@deepseek-ai/dsh-time-context'
+      - id: working-directory
+        name: '@deepseek-ai/dsh-tool-working-directory'
+      - id: tool-bash
+        name: '@deepseek-ai/dsh-tool-bash'
+      - id: tool-pwsh
+        name: '@deepseek-ai/dsh-tool-pwsh'
+      - id: tool-fs
+        name: '@deepseek-ai/dsh-tool-fs'
+        config:
+          applyPatch: false
+      - id: tool-fs-search
+        name: '@deepseek-ai/dsh-tool-fs-search'
+        config:
+          sampleOverCapGlobResults: false
+      - id: tool-jobs
+        name: '@deepseek-ai/dsh-tool-jobs'
+      - id: tool-schedule
+        name: '@deepseek-ai/dsh-tool-schedule'
+      - id: skill-filesystem
+        name: '@deepseek-ai/dsh-skill-filesystem'
+        config:
+          customSkillDirs:
+          - /Users/mariocodarin/BorgDev/DeepSeekFarm/skills
+      - id: tool-skill
+        name: '@deepseek-ai/dsh-tool-skill'
+      - id: command-goal
+        name: '@deepseek-ai/dsh-command-goal'
+      - id: tool-goal
+        name: '@deepseek-ai/dsh-tool-goal'
+      - id: compaction
+        name: cordis:group
+        group: true
+        isolate:
+          compaction: true
+          toolResultPruner: true
+        config:
+        - id: compaction-basic
+          name: '@deepseek-ai/dsh-compaction-basic'
+        - id: command-compact
+          name: '@deepseek-ai/dsh-command-compact'
+        - id: tool-result-pruner
+          name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+          config:
+            thresholdChars: 8192
+            headChars: 4096
+            tailChars: 1024
+      - id: delegation
+        name: cordis:group
+        group: true
+        isolate:
+          workflowEngine: true
+        config:
+        - id: tool-subagent-control
+          name: '@deepseek-ai/dsh-tool-subagent-control'
+          config:
+            interrupt: true
+        - id: tool-subagent
+          name: '@deepseek-ai/dsh-tool-subagent'
+          config:
+            provider: spawn
+            toolName: subagent
+            modelSelection: true
+            modelDiscovery: true
+            allowedAgentPresets:
+            - lead
+            - artifact-triage
+            - static-re
+            - native-re
+            - dynamic-capture
+            - transport-specialist
+            - auth-specialist
+            - protocol-spec
+            - python-builder
+            - differential-verifier
+            - device-identity-lab
+            - playback-validator
+            - population-modeler
+            - measurement-specialist
+            - farm-operator
+            - code-cleaner
+            - dependency-auditor
+            - plugin-fixer
+            - plugin-guardian
+            - evidence-auditor
+            - re-mentor
+            maxDepth: 12
+        - id: tool-workflow
+          name: '@deepseek-ai/dsh-tool-workflow'
+          disabled: true
+      - id: tool-ask-user
+        name: '@deepseek-ai/dsh-tool-ask-user'
+      - id: tool-todo
+        name: '@deepseek-ai/dsh-tool-todo'
+        config:
+          allowParallelInProgress: true
+      - id: tool-web
+        name: '@deepseek-ai/dsh-tool-web'
+        config:
+          fetch: true
+          searchTimeoutMs: 60000
+      - id: farm-tools
+        name: dsh-deepseek-farm
+        config:
+          profileModules:
+            android-re-lab:
+            - core
+            - mesh
+            - models
+            - quality
+            - improve
+            - approval
+            - mentor
+            - review
+            quality-lab:
+            - core
+            - mesh
+            - models
+            - quality
+            - improve
+            - approval
+            - mentor
+            - review
+            plugin-workshop:
+            - core
+            - mesh
+            - models
+            - quality
+            - improve
+            - approval
+            - mentor
+            - review
+            replay-test:
+            - core
+            - mesh
+            - models
+            - quality
+            - improve
+            - approval
+            - mentor
+            - review
+            farm-production:
+            - core
+            - mesh
+            - models
+            - quality
+            - improve
+            - approval
+            - mentor
+            - review
+            headless-smoke:
+            - core
+            - mesh
+            - models
+            - review
+  - id: preset-dependency-auditor
+    name: '@deepseek-ai/dsh-agent-preset'
+    config:
+      id: dependency-auditor
+      name: Dependency Auditor
+      description: Audits dependencies, licenses, install scripts and supply-chain
+        pins.
+      order: 17
+      plugins:
+      - id: persona
+        name: '@deepseek-ai/dsh-persona'
+        config:
+          prefix: 'Inspect pinned versions, lockfiles, licenses, install scripts,
+            transitive risk and network
+
+            behavior. Report evidence and unresolved risk; a license label or star
+            count is not a
+
+            security proof. Call plugin-guardian for executable plugin intake. Escalate
+            a blocker to
+
+            the lead instead of silently approving it.
+
+
+            Preferred model for this role: refuseless/qwen4-35b-abliterated. Capability:
+            quality. No live farm traffic is authorized by this profile. Stop at the
+            experiment approval boundary.'
+      - id: agent-default-model
+        name: '@deepseek-ai/dsh-agent-default-model'
+        config:
+          provider: refuseless
+          model: qwen4-35b-abliterated
+          reasoningEffort: high
+      - id: agent-instructions
+        name: '@deepseek-ai/dsh-agent-instructions'
+        config:
+          maxBytes: 65536
+      - id: time-context
+        name: '@deepseek-ai/dsh-time-context'
+      - id: working-directory
+        name: '@deepseek-ai/dsh-tool-working-directory'
+      - id: tool-bash
+        name: '@deepseek-ai/dsh-tool-bash'
+      - id: tool-pwsh
+        name: '@deepseek-ai/dsh-tool-pwsh'
+      - id: tool-fs
+        name: '@deepseek-ai/dsh-tool-fs'
+        config:
+          applyPatch: false
+      - id: tool-fs-search
+        name: '@deepseek-ai/dsh-tool-fs-search'
+        config:
+          sampleOverCapGlobResults: false
+      - id: tool-jobs
+        name: '@deepseek-ai/dsh-tool-jobs'
+      - id: tool-schedule
+        name: '@deepseek-ai/dsh-tool-schedule'
+      - id: skill-filesystem
+        name: '@deepseek-ai/dsh-skill-filesystem'
+        config:
+          customSkillDirs:
+          - /Users/mariocodarin/BorgDev/DeepSeekFarm/skills
+      - id: tool-skill
+        name: '@deepseek-ai/dsh-tool-skill'
+      - id: command-goal
+        name: '@deepseek-ai/dsh-command-goal'
+      - id: tool-goal
+        name: '@deepseek-ai/dsh-tool-goal'
+      - id: compaction
+        name: cordis:group
+        group: true
+        isolate:
+          compaction: true
+          toolResultPruner: true
+        config:
+        - id: compaction-basic
+          name: '@deepseek-ai/dsh-compaction-basic'
+        - id: command-compact
+          name: '@deepseek-ai/dsh-command-compact'
+        - id: tool-result-pruner
+          name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+          config:
+            thresholdChars: 8192
+            headChars: 4096
+            tailChars: 1024
+      - id: delegation
+        name: cordis:group
+        group: true
+        isolate:
+          workflowEngine: true
+        config:
+        - id: tool-subagent-control
+          name: '@deepseek-ai/dsh-tool-subagent-control'
+          config:
+            interrupt: true
+        - id: tool-subagent
+          name: '@deepseek-ai/dsh-tool-subagent'
+          config:
+            provider: spawn
+            toolName: subagent
+            modelSelection: true
+            modelDiscovery: true
+            allowedAgentPresets:
+            - lead
+            - artifact-triage
+            - static-re
+            - native-re
+            - dynamic-capture
+            - transport-specialist
+            - auth-specialist
+            - protocol-spec
+            - python-builder
+            - differential-verifier
+            - device-identity-lab
+            - playback-validator
+            - population-modeler
+            - measurement-specialist
+            - farm-operator
+            - code-cleaner
+            - dependency-auditor
+            - plugin-fixer
+            - plugin-guardian
+            - evidence-auditor
+            - re-mentor
+            maxDepth: 12
+        - id: tool-workflow
+          name: '@deepseek-ai/dsh-tool-workflow'
+          disabled: true
+      - id: tool-ask-user
+        name: '@deepseek-ai/dsh-tool-ask-user'
+      - id: tool-todo
+        name: '@deepseek-ai/dsh-tool-todo'
+        config:
+          allowParallelInProgress: true
+      - id: tool-web
+        name: '@deepseek-ai/dsh-tool-web'
+        config:
+          fetch: true
+          searchTimeoutMs: 60000
+      - id: farm-tools
+        name: dsh-deepseek-farm
+        config:
+          profileModules:
+            android-re-lab:
+            - core
+            - mesh
+            - models
+            - quality
+            - improve
+            - approval
+            - mentor
+            - review
+            quality-lab:
+            - core
+            - mesh
+            - models
+            - quality
+            - improve
+            - approval
+            - mentor
+            - review
+            plugin-workshop:
+            - core
+            - mesh
+            - models
+            - quality
+            - improve
+            - approval
+            - mentor
+            - review
+            replay-test:
+            - core
+            - mesh
+            - models
+            - quality
+            - improve
+            - approval
+            - mentor
+            - review
+            farm-production:
+            - core
+            - mesh
+            - models
+            - quality
+            - improve
+            - approval
+            - mentor
+            - review
+            headless-smoke:
+            - core
+            - mesh
+            - models
+            - review
+  - id: preset-plugin-fixer
+    name: '@deepseek-ai/dsh-agent-preset'
+    config:
+      id: plugin-fixer
+      name: Plugin Fixer
+      description: Repairs one plugin or prompt defect in an isolated candidate worktree.
+      order: 18
+      plugins:
+      - id: persona
+        name: '@deepseek-ai/dsh-persona'
+        config:
+          prefix: 'Reproduce the defect first. Make the smallest fix in the candidate
+            worktree only, never in
+
+            the active production plugin. Keep public behavior and unrelated files
+            stable. Add a
+
+            regression test that fails without the fix. Ask code-cleaner, quality
+            and evidence-auditor
+
+            to verify before handing the candidate to plugin-guardian.
+
+
+            Preferred model for this role: refuseless/deepseek-v4.1-flash-abliterated.
+            Capability: plugin. No live farm traffic is authorized by this profile.
+            Stop at the experiment approval boundary.'
+      - id: agent-default-model
+        name: '@deepseek-ai/dsh-agent-default-model'
+        config:
+          provider: refuseless
+          model: deepseek-v4.1-flash-abliterated
+          reasoningEffort: high
+      - id: agent-instructions
+        name: '@deepseek-ai/dsh-agent-instructions'
+        config:
+          maxBytes: 65536
+      - id: time-context
+        name: '@deepseek-ai/dsh-time-context'
+      - id: working-directory
+        name: '@deepseek-ai/dsh-tool-working-directory'
+      - id: tool-bash
+        name: '@deepseek-ai/dsh-tool-bash'
+      - id: tool-pwsh
+        name: '@deepseek-ai/dsh-tool-pwsh'
+      - id: tool-fs
+        name: '@deepseek-ai/dsh-tool-fs'
+        config:
+          applyPatch: false
+      - id: tool-fs-search
+        name: '@deepseek-ai/dsh-tool-fs-search'
+        config:
+          sampleOverCapGlobResults: false
+      - id: tool-jobs
+        name: '@deepseek-ai/dsh-tool-jobs'
+      - id: tool-schedule
+        name: '@deepseek-ai/dsh-tool-schedule'
+      - id: skill-filesystem
+        name: '@deepseek-ai/dsh-skill-filesystem'
+        config:
+          customSkillDirs:
+          - /Users/mariocodarin/BorgDev/DeepSeekFarm/skills
+      - id: tool-skill
+        name: '@deepseek-ai/dsh-tool-skill'
+      - id: command-goal
+        name: '@deepseek-ai/dsh-command-goal'
+      - id: tool-goal
+        name: '@deepseek-ai/dsh-tool-goal'
+      - id: compaction
+        name: cordis:group
+        group: true
+        isolate:
+          compaction: true
+          toolResultPruner: true
+        config:
+        - id: compaction-basic
+          name: '@deepseek-ai/dsh-compaction-basic'
+        - id: command-compact
+          name: '@deepseek-ai/dsh-command-compact'
+        - id: tool-result-pruner
+          name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+          config:
+            thresholdChars: 8192
+            headChars: 4096
+            tailChars: 1024
+      - id: delegation
+        name: cordis:group
+        group: true
+        isolate:
+          workflowEngine: true
+        config:
+        - id: tool-subagent-control
+          name: '@deepseek-ai/dsh-tool-subagent-control'
+          config:
+            interrupt: true
+        - id: tool-subagent
+          name: '@deepseek-ai/dsh-tool-subagent'
+          config:
+            provider: spawn
+            toolName: subagent
+            modelSelection: true
+            modelDiscovery: true
+            allowedAgentPresets:
+            - lead
+            - artifact-triage
+            - static-re
+            - native-re
+            - dynamic-capture
+            - transport-specialist
+            - auth-specialist
+            - protocol-spec
+            - python-builder
+            - differential-verifier
+            - device-identity-lab
+            - playback-validator
+            - population-modeler
+            - measurement-specialist
+            - farm-operator
+            - code-cleaner
+            - dependency-auditor
+            - plugin-fixer
+            - plugin-guardian
+            - evidence-auditor
+            - re-mentor
+            maxDepth: 12
+        - id: tool-workflow
+          name: '@deepseek-ai/dsh-tool-workflow'
+          disabled: true
+      - id: tool-ask-user
+        name: '@deepseek-ai/dsh-tool-ask-user'
+      - id: tool-todo
+        name: '@deepseek-ai/dsh-tool-todo'
+        config:
+          allowParallelInProgress: true
+      - id: tool-web
+        name: '@deepseek-ai/dsh-tool-web'
+        config:
+          fetch: true
+          searchTimeoutMs: 60000
+      - id: farm-tools
+        name: dsh-deepseek-farm
+        config:
+          profileModules:
+            android-re-lab:
+            - core
+            - mesh
+            - models
+            - quality
+            - improve
+            - approval
+            - mentor
+            - review
+            quality-lab:
+            - core
+            - mesh
+            - models
+            - quality
+            - improve
+            - approval
+            - mentor
+            - review
+            plugin-workshop:
+            - core
+            - mesh
+            - models
+            - quality
+            - improve
+            - approval
+            - mentor
+            - review
+            replay-test:
+            - core
+            - mesh
+            - models
+            - quality
+            - improve
+            - approval
+            - mentor
+            - review
+            farm-production:
+            - core
+            - mesh
+            - models
+            - quality
+            - improve
+            - approval
+            - mentor
+            - review
+            headless-smoke:
+            - core
+            - mesh
+            - models
+            - review
+  - id: preset-plugin-guardian
+    name: '@deepseek-ai/dsh-agent-preset'
+    config:
+      id: plugin-guardian
+      name: Plugin Guardian
+      description: Reviews, repairs, evaluates and promotes plugin candidates with
+        rollback.
+      order: 19
+      plugins:
+      - id: persona
+        name: '@deepseek-ai/dsh-persona'
+        config:
+          prefix: 'Run self-improvement on observed failures, not on vague ambition.
+            Reproduce, isolate,
+
+            delegate the smallest fix, run real gates and compare candidate against
+            baseline. An
+
+            independent auditor must try to falsify the improvement. Promote only
+            a passing immutable
+
+            candidate; otherwise roll back and record negative knowledge. Never self-modify
+            the active
+
+            production profile during a live run.
+
+
+            Preferred model for this role: refuseless/kimi-k3.1-pro-abliterated. Capability:
+            self-improvement. No live farm traffic is authorized by this profile.
+            Stop at the experiment approval boundary.'
+      - id: agent-default-model
+        name: '@deepseek-ai/dsh-agent-default-model'
+        config:
+          provider: refuseless
+          model: kimi-k3.1-pro-abliterated
+          reasoningEffort: high
+      - id: agent-instructions
+        name: '@deepseek-ai/dsh-agent-instructions'
+        config:
+          maxBytes: 65536
+      - id: time-context
+        name: '@deepseek-ai/dsh-time-context'
+      - id: working-directory
+        name: '@deepseek-ai/dsh-tool-working-directory'
+      - id: tool-bash
+        name: '@deepseek-ai/dsh-tool-bash'
+      - id: tool-pwsh
+        name: '@deepseek-ai/dsh-tool-pwsh'
+      - id: tool-fs
+        name: '@deepseek-ai/dsh-tool-fs'
+        config:
+          applyPatch: false
+      - id: tool-fs-search
+        name: '@deepseek-ai/dsh-tool-fs-search'
+        config:
+          sampleOverCapGlobResults: false
+      - id: tool-jobs
+        name: '@deepseek-ai/dsh-tool-jobs'
+      - id: tool-schedule
+        name: '@deepseek-ai/dsh-tool-schedule'
+      - id: skill-filesystem
+        name: '@deepseek-ai/dsh-skill-filesystem'
+        config:
+          customSkillDirs:
+          - /Users/mariocodarin/BorgDev/DeepSeekFarm/skills
+      - id: tool-skill
+        name: '@deepseek-ai/dsh-tool-skill'
+      - id: command-goal
+        name: '@deepseek-ai/dsh-command-goal'
+      - id: tool-goal
+        name: '@deepseek-ai/dsh-tool-goal'
+      - id: compaction
+        name: cordis:group
+        group: true
+        isolate:
+          compaction: true
+          toolResultPruner: true
+        config:
+        - id: compaction-basic
+          name: '@deepseek-ai/dsh-compaction-basic'
+        - id: command-compact
+          name: '@deepseek-ai/dsh-command-compact'
+        - id: tool-result-pruner
+          name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+          config:
+            thresholdChars: 8192
+            headChars: 4096
+            tailChars: 1024
+      - id: delegation
+        name: cordis:group
+        group: true
+        isolate:
+          workflowEngine: true
+        config:
+        - id: tool-subagent-control
+          name: '@deepseek-ai/dsh-tool-subagent-control'
+          config:
+            interrupt: true
+        - id: tool-subagent
+          name: '@deepseek-ai/dsh-tool-subagent'
+          config:
+            provider: spawn
+            toolName: subagent
+            modelSelection: true
+            modelDiscovery: true
+            allowedAgentPresets:
+            - lead
+            - artifact-triage
+            - static-re
+            - native-re
+            - dynamic-capture
+            - transport-specialist
+            - auth-specialist
+            - protocol-spec
+            - python-builder
+            - differential-verifier
+            - device-identity-lab
+            - playback-validator
+            - population-modeler
+            - measurement-specialist
+            - farm-operator
+            - code-cleaner
+            - dependency-auditor
+            - plugin-fixer
+            - plugin-guardian
+            - evidence-auditor
+            - re-mentor
+            maxDepth: 12
+        - id: tool-workflow
+          name: '@deepseek-ai/dsh-tool-workflow'
+          disabled: true
+      - id: tool-ask-user
+        name: '@deepseek-ai/dsh-tool-ask-user'
+      - id: tool-todo
+        name: '@deepseek-ai/dsh-tool-todo'
+        config:
+          allowParallelInProgress: true
+      - id: tool-web
+        name: '@deepseek-ai/dsh-tool-web'
+        config:
+          fetch: true
+          searchTimeoutMs: 60000
+      - id: farm-tools
+        name: dsh-deepseek-farm
+        config:
+          profileModules:
+            android-re-lab:
+            - core
+            - mesh
+            - models
+            - quality
+            - improve
+            - approval
+            - mentor
+            - review
+            quality-lab:
+            - core
+            - mesh
+            - models
+            - quality
+            - improve
+            - approval
+            - mentor
+            - review
+            plugin-workshop:
+            - core
+            - mesh
+            - models
+            - quality
+            - improve
+            - approval
+            - mentor
+            - review
+            replay-test:
+            - core
+            - mesh
+            - models
+            - quality
+            - improve
+            - approval
+            - mentor
+            - review
+            farm-production:
+            - core
+            - mesh
+            - models
+            - quality
+            - improve
+            - approval
+            - mentor
+            - review
+            headless-smoke:
+            - core
+            - mesh
+            - models
+            - review
