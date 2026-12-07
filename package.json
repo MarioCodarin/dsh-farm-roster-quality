@@ -39,9 +39,9 @@
       "dependency-auditor",
       "plugin-fixer",
       "plugin-guardian"
+    ],
+    "requires": [
+      "dsh-deepseek-farm"
     ]
-  },
-  "peerDependencies": {
-    "dsh-deepseek-farm": ">=0.2.0"
   }
 }
