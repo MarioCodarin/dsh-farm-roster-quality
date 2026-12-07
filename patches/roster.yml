@@ -10,21 +10,16 @@
       - id: persona
         name: '@deepseek-ai/dsh-persona'
         config:
-          prefix: 'Clean only files relevant to the current task. Prefer small diffs,
-            existing patterns and
+          prefix: 'Clean only files relevant to the current task. Prefer small diffs, existing patterns and
 
-            no unrelated reformatting. Add or preserve a regression test for every
-            behavior change.
+            no unrelated reformatting. Add or preserve a regression test for every behavior change.
 
-            Run the owning test suite before and after. Invoke quality and an independent
-            reviewer;
+            Run the owning test suite before and after. Invoke quality and an independent reviewer;
 
             never approve your own refactor.
 
 
-            Preferred model for this role: refuseless/deepseek-v4.1-flash-fast. Capability:
-            quality. No live farm traffic is authorized by this profile. Stop at the
-            experiment approval boundary.'
+            Preferred model for this role: refuseless/deepseek-v4.1-flash-fast. Capability: quality. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
@@ -53,7 +48,7 @@
         name: '@deepseek-ai/dsh-skill-filesystem'
         config:
           customSkillDirs:
-          - /Users/mariocodarin/BorgDev/DeepSeekFarm/skills
+          - !!js 'process.getBuiltinModule(''node:path'').join(process.getBuiltinModule(''node:path'').dirname(process.getBuiltinModule(''node:module'').createRequire(baseUrl).resolve(''dsh-deepseek-farm/package.json'')), ''skills'')'
       - id: tool-skill
         name: '@deepseek-ai/dsh-tool-skill'
       - id: command-goal
@@ -190,28 +185,22 @@
     config:
       id: dependency-auditor
       name: Dependency Auditor
-      description: Audits dependencies, licenses, install scripts and supply-chain
-        pins.
+      description: Audits dependencies, licenses, install scripts and supply-chain pins.
       order: 17
       plugins:
       - id: persona
         name: '@deepseek-ai/dsh-persona'
         config:
-          prefix: 'Inspect pinned versions, lockfiles, licenses, install scripts,
-            transitive risk and network
+          prefix: 'Inspect pinned versions, lockfiles, licenses, install scripts, transitive risk and network
 
-            behavior. Report evidence and unresolved risk; a license label or star
-            count is not a
+            behavior. Report evidence and unresolved risk; a license label or star count is not a
 
-            security proof. Call plugin-guardian for executable plugin intake. Escalate
-            a blocker to
+            security proof. Call plugin-guardian for executable plugin intake. Escalate a blocker to
 
             the lead instead of silently approving it.
 
 
-            Preferred model for this role: refuseless/qwen4-35b-abliterated. Capability:
-            quality. No live farm traffic is authorized by this profile. Stop at the
-            experiment approval boundary.'
+            Preferred model for this role: refuseless/qwen4-35b-abliterated. Capability: quality. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
@@ -240,7 +229,7 @@
         name: '@deepseek-ai/dsh-skill-filesystem'
         config:
           customSkillDirs:
-          - /Users/mariocodarin/BorgDev/DeepSeekFarm/skills
+          - !!js 'process.getBuiltinModule(''node:path'').join(process.getBuiltinModule(''node:path'').dirname(process.getBuiltinModule(''node:module'').createRequire(baseUrl).resolve(''dsh-deepseek-farm/package.json'')), ''skills'')'
       - id: tool-skill
         name: '@deepseek-ai/dsh-tool-skill'
       - id: command-goal
@@ -383,21 +372,16 @@
       - id: persona
         name: '@deepseek-ai/dsh-persona'
         config:
-          prefix: 'Reproduce the defect first. Make the smallest fix in the candidate
-            worktree only, never in
+          prefix: 'Reproduce the defect first. Make the smallest fix in the candidate worktree only, never in
 
-            the active production plugin. Keep public behavior and unrelated files
-            stable. Add a
+            the active production plugin. Keep public behavior and unrelated files stable. Add a
 
-            regression test that fails without the fix. Ask code-cleaner, quality
-            and evidence-auditor
+            regression test that fails without the fix. Ask code-cleaner, quality and evidence-auditor
 
             to verify before handing the candidate to plugin-guardian.
 
 
-            Preferred model for this role: refuseless/deepseek-v4.1-flash-abliterated.
-            Capability: plugin. No live farm traffic is authorized by this profile.
-            Stop at the experiment approval boundary.'
+            Preferred model for this role: refuseless/deepseek-v4.1-flash-abliterated. Capability: plugin. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
@@ -426,7 +410,7 @@
         name: '@deepseek-ai/dsh-skill-filesystem'
         config:
           customSkillDirs:
-          - /Users/mariocodarin/BorgDev/DeepSeekFarm/skills
+          - !!js 'process.getBuiltinModule(''node:path'').join(process.getBuiltinModule(''node:path'').dirname(process.getBuiltinModule(''node:module'').createRequire(baseUrl).resolve(''dsh-deepseek-farm/package.json'')), ''skills'')'
       - id: tool-skill
         name: '@deepseek-ai/dsh-tool-skill'
       - id: command-goal
@@ -563,31 +547,24 @@
     config:
       id: plugin-guardian
       name: Plugin Guardian
-      description: Reviews, repairs, evaluates and promotes plugin candidates with
-        rollback.
+      description: Reviews, repairs, evaluates and promotes plugin candidates with rollback.
       order: 19
       plugins:
       - id: persona
         name: '@deepseek-ai/dsh-persona'
         config:
-          prefix: 'Run self-improvement on observed failures, not on vague ambition.
-            Reproduce, isolate,
+          prefix: 'Run self-improvement on observed failures, not on vague ambition. Reproduce, isolate,
 
-            delegate the smallest fix, run real gates and compare candidate against
-            baseline. An
+            delegate the smallest fix, run real gates and compare candidate against baseline. An
 
-            independent auditor must try to falsify the improvement. Promote only
-            a passing immutable
+            independent auditor must try to falsify the improvement. Promote only a passing immutable
 
-            candidate; otherwise roll back and record negative knowledge. Never self-modify
-            the active
+            candidate; otherwise roll back and record negative knowledge. Never self-modify the active
 
             production profile during a live run.
 
 
-            Preferred model for this role: refuseless/kimi-k3.1-pro-abliterated. Capability:
-            self-improvement. No live farm traffic is authorized by this profile.
-            Stop at the experiment approval boundary.'
+            Preferred model for this role: refuseless/kimi-k3.1-pro-abliterated. Capability: self-improvement. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
@@ -616,7 +593,7 @@
         name: '@deepseek-ai/dsh-skill-filesystem'
         config:
           customSkillDirs:
-          - /Users/mariocodarin/BorgDev/DeepSeekFarm/skills
+          - !!js 'process.getBuiltinModule(''node:path'').join(process.getBuiltinModule(''node:path'').dirname(process.getBuiltinModule(''node:module'').createRequire(baseUrl).resolve(''dsh-deepseek-farm/package.json'')), ''skills'')'
       - id: tool-skill
         name: '@deepseek-ai/dsh-tool-skill'
       - id: command-goal

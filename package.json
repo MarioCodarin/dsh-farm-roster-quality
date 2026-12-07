@@ -40,5 +40,8 @@
       "plugin-fixer",
       "plugin-guardian"
     ]
+  },
+  "peerDependencies": {
+    "dsh-deepseek-farm": ">=0.2.0"
   }
 }
