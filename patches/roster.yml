@@ -19,7 +19,7 @@
             never approve your own refactor.
 
 
-            Preferred model for this role: neuralwatt/deepseek-v4.1-flash. Capability: quality. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
+            Preferred model for this role: orcarouter/deepseek/deepseek-v4.1-flash-1017. Capability: quality. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
@@ -66,6 +66,10 @@
           name: '@deepseek-ai/dsh-compaction-basic'
           config:
             modelPolicies:
+            - provider: orcarouter
+              model: deepseek/deepseek-v4.1-flash-1017
+              summarizationProvider: refuseless
+              summarizationModel: qwen4-35b-abliterated
             - provider: neuralwatt
               model: deepseek-v4.1-flash
               summarizationProvider: refuseless
@@ -257,6 +261,10 @@
           name: '@deepseek-ai/dsh-compaction-basic'
           config:
             modelPolicies:
+            - provider: orcarouter
+              model: deepseek/deepseek-v4.1-flash-1017
+              summarizationProvider: refuseless
+              summarizationModel: qwen4-35b-abliterated
             - provider: neuralwatt
               model: deepseek-v4.1-flash
               summarizationProvider: refuseless
@@ -448,6 +456,10 @@
           name: '@deepseek-ai/dsh-compaction-basic'
           config:
             modelPolicies:
+            - provider: orcarouter
+              model: deepseek/deepseek-v4.1-flash-1017
+              summarizationProvider: refuseless
+              summarizationModel: qwen4-35b-abliterated
             - provider: neuralwatt
               model: deepseek-v4.1-flash
               summarizationProvider: refuseless
@@ -594,7 +606,7 @@
             production profile during a live run.
 
 
-            Preferred model for this role: neuralwatt/deepseek-v4.1-flash. Capability: self-improvement. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
+            Preferred model for this role: orcarouter/deepseek/deepseek-v4.1-flash-1017. Capability: self-improvement. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
@@ -641,6 +653,10 @@
           name: '@deepseek-ai/dsh-compaction-basic'
           config:
             modelPolicies:
+            - provider: orcarouter
+              model: deepseek/deepseek-v4.1-flash-1017
+              summarizationProvider: refuseless
+              summarizationModel: qwen4-35b-abliterated
             - provider: neuralwatt
               model: deepseek-v4.1-flash
               summarizationProvider: refuseless
