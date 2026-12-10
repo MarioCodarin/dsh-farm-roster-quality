@@ -409,7 +409,7 @@
             to verify before handing the candidate to plugin-guardian.
 
 
-            Preferred model for this role: refuseless/deepseek-v4.1-flash-abliterated. Capability: plugin. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
+            Preferred model for this role: refuseless/glm-5.3-flash-abliterated. Capability: plugin. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
