@@ -19,7 +19,7 @@
             never approve your own refactor.
 
 
-            Preferred model for this role: orcarouter/deepseek/deepseek-v4.1-flash-1214. Capability: quality. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
+            Preferred model for this role: opencode-go/deepseek-v4.1-flash. Capability: quality.'
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
@@ -65,6 +65,18 @@
           config:
             thresholdRatio: 0.5
             modelPolicies:
+            - provider: opencode-go
+              model: deepseek-v4.1-flash
+              summarizationProvider: orcarouter
+              summarizationModel: orca/orcacyber-qwen4-35b-a3b
+            - provider: opencode-go
+              model: deepseek-v4.1-flash-fast
+              summarizationProvider: orcarouter
+              summarizationModel: orca/orcacyber-qwen4-35b-a3b
+            - provider: orcarouter
+              model: orca/orcacyber-hy4-flash
+              summarizationProvider: orcarouter
+              summarizationModel: orca/orcacyber-qwen4-35b-a3b
             - provider: orcarouter
               model: deepseek/deepseek-v4.1-flash-1214
               summarizationProvider: orcarouter
@@ -205,7 +217,7 @@
             the lead instead of silently approving it.
 
 
-            Preferred model for this role: orcarouter/deepseek/deepseek-v4.1-flash-1214. Capability: quality. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
+            Preferred model for this role: opencode-go/deepseek-v4.1-flash. Capability: quality.'
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
@@ -251,6 +263,18 @@
           config:
             thresholdRatio: 0.5
             modelPolicies:
+            - provider: opencode-go
+              model: deepseek-v4.1-flash
+              summarizationProvider: orcarouter
+              summarizationModel: orca/orcacyber-qwen4-35b-a3b
+            - provider: opencode-go
+              model: deepseek-v4.1-flash-fast
+              summarizationProvider: orcarouter
+              summarizationModel: orca/orcacyber-qwen4-35b-a3b
+            - provider: orcarouter
+              model: orca/orcacyber-hy4-flash
+              summarizationProvider: orcarouter
+              summarizationModel: orca/orcacyber-qwen4-35b-a3b
             - provider: orcarouter
               model: deepseek/deepseek-v4.1-flash-1214
               summarizationProvider: orcarouter
@@ -391,7 +415,7 @@
             to verify before handing the candidate to plugin-guardian.
 
 
-            Preferred model for this role: orcarouter/deepseek/deepseek-v4.1-flash-1214. Capability: plugin. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
+            Preferred model for this role: opencode-go/deepseek-v4.1-flash. Capability: plugin.'
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
@@ -437,6 +461,18 @@
           config:
             thresholdRatio: 0.5
             modelPolicies:
+            - provider: opencode-go
+              model: deepseek-v4.1-flash
+              summarizationProvider: orcarouter
+              summarizationModel: orca/orcacyber-qwen4-35b-a3b
+            - provider: opencode-go
+              model: deepseek-v4.1-flash-fast
+              summarizationProvider: orcarouter
+              summarizationModel: orca/orcacyber-qwen4-35b-a3b
+            - provider: orcarouter
+              model: orca/orcacyber-hy4-flash
+              summarizationProvider: orcarouter
+              summarizationModel: orca/orcacyber-qwen4-35b-a3b
             - provider: orcarouter
               model: deepseek/deepseek-v4.1-flash-1214
               summarizationProvider: orcarouter
@@ -579,7 +615,7 @@
             production profile during a live run.
 
 
-            Preferred model for this role: orcarouter/deepseek/deepseek-v4.1-flash-1214. Capability: self-improvement. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
+            Preferred model for this role: opencode-go/deepseek-v4.1-flash. Capability: self-improvement.'
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
@@ -625,6 +661,18 @@
           config:
             thresholdRatio: 0.5
             modelPolicies:
+            - provider: opencode-go
+              model: deepseek-v4.1-flash
+              summarizationProvider: orcarouter
+              summarizationModel: orca/orcacyber-qwen4-35b-a3b
+            - provider: opencode-go
+              model: deepseek-v4.1-flash-fast
+              summarizationProvider: orcarouter
+              summarizationModel: orca/orcacyber-qwen4-35b-a3b
+            - provider: orcarouter
+              model: orca/orcacyber-hy4-flash
+              summarizationProvider: orcarouter
+              summarizationModel: orca/orcacyber-qwen4-35b-a3b
             - provider: orcarouter
               model: deepseek/deepseek-v4.1-flash-1214
               summarizationProvider: orcarouter
